@@ -1,16 +1,13 @@
-import { chatSession } from "@/configs/aimodel";
+import { createChatSession } from "@/configs/aimodel";
 import { NextResponse } from "next/server";
 
-export async function POST(req){
-    try {
-        const {prompt} = await req.json();
-        console.log(prompt);
+export async function POST(request) {
+  try {
+    const { prompt } = await request.json();
+    const result = await createChatSession().sendMessage(prompt);
 
-        const result = await chatSession.sendMessage(prompt);
-        console.log(result.response.text());
-
-        return NextResponse.json({'result':JSON.parse(result.response.text())})
-    } catch (error) {
-        return NextResponse.json({'error':error.message})
-    }
+    return NextResponse.json({ result: JSON.parse(result.response.text()) });
+  } catch (error) {
+    return NextResponse.json({ error: error.message });
+  }
 }
